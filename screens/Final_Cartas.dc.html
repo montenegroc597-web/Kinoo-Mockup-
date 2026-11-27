@@ -41,7 +41,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 <div id="kdc-root"></div>
 <template id="kdc-tpl">
 
-<div class="kfin" style="position:relative;width:402px;height:874px;overflow:hidden;background:#17120f;font-family:'Figtree',sans-serif;color:#f4e7d0;user-select:none;-webkit-user-select:none">
+<div class="kfin" style="position:relative;width:402px;height:844px;overflow:hidden;background:#17120f;font-family:'Figtree',sans-serif;color:#f4e7d0;user-select:none;-webkit-user-select:none">
 
   <!-- Encabezado -->
   <div style="position:absolute;left:6px;top:0;width:390px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 6px 20px">
@@ -70,7 +70,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Carta de abajo (siguiente) -->
   <sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
-    <div style="position:absolute;left:26px;top:96px;width:350px;height:564px;box-sizing:border-box;border:3px solid #f4e7d0;border-radius:20px;background:#5e0c10;opacity:0.85;transform:translateY(10px) scale(0.96);overflow:hidden">
+    <div style="position:absolute;left:26px;top:90px;width:350px;height:564px;box-sizing:border-box;border:3px solid #f4e7d0;border-radius:20px;background:#5e0c10;opacity:0.85;transform:translateY(10px) scale(0.96);overflow:hidden">
       <div style="position:absolute;left:115px;top:210px;width:120px;height:120px;border-radius:60px;background:#f2b544;opacity:0.9"></div>
       <div style="position:absolute;left:140px;top:235px;width:70px;height:70px;border-radius:35px;background:#f4e7d0"></div>
     </div>
@@ -78,7 +78,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Carta activa -->
   <sc-if value="{{inDeck}}" hint-placeholder-val="{{ true }}">
-    <div onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onCancel}}" style="position:absolute;left:26px;top:96px;width:350px;height:564px;perspective:{{persp}};touch-action:none;cursor:grab;transform:{{dragT}};transition:{{dragTr}};z-index:3">
+    <div onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onCancel}}" style="position:absolute;left:26px;top:90px;width:350px;height:564px;perspective:{{persp}};touch-action:none;cursor:grab;transform:{{dragT}};transition:{{dragTr}};z-index:3">
       <div style="position:absolute;left:0;top:0;width:350px;height:564px;transform-style:{{ts}};-webkit-transform-style:{{ts}};transform:{{flipT}};transition:{{flipTr}}">
 
         <!-- CARA FRONTAL -->
@@ -206,7 +206,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Fin del mazo -->
   <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-    <div style="position:absolute;left:26px;top:96px;width:350px;height:564px;box-sizing:border-box;border:3px solid #f4e7d0;border-radius:20px;overflow:hidden;background:#5e0c10;box-shadow:0 6px 16px rgba(0,0,0,0.35)">
+    <div style="position:absolute;left:26px;top:90px;width:350px;height:564px;box-sizing:border-box;border:3px solid #f4e7d0;border-radius:20px;overflow:hidden;background:#5e0c10;box-shadow:0 6px 16px rgba(0,0,0,0.35)">
       <div style="position:absolute;left:21px;top:19px;height:25px;box-sizing:border-box;display:flex;align-items:flex-start;padding:6px 10px;border-radius:12.5px;background:#f4e7d0">
         <p style="margin:0;font-weight:800;font-size:11px;line-height:13px;letter-spacing:1.4px;text-transform:uppercase;color:#1a1411;white-space:nowrap">Fin del mazo</p>
       </div>
@@ -252,7 +252,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
     </div>
-    <div style="position:absolute;left:26px;top:683px;width:350px;display:flex;flex-direction:column;align-items:center;gap:6px">
+    <div style="position:absolute;left:26px;top:669px;width:350px;display:flex;flex-direction:column;align-items:center;gap:6px">
       <a class="kpress" href="Final_Resumen.dc.html" onClick="{{newDeckOnLeave}}" style="box-sizing:border-box;width:100%;height:58px;display:flex;align-items:center;justify-content:center;gap:9px;border:2px solid #f4e7d0;border-radius:29px;background:#5e0c10">
         <span style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:24px;line-height:29px;letter-spacing:0.4px;text-transform:uppercase;color:#f4e7d0;white-space:nowrap">Ver cómo te fue</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f4e7d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -263,7 +263,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Acciones -->
   <sc-if value="{{inDeck}}" hint-placeholder-val="{{ true }}">
-    <div style="position:absolute;left:6px;top:673px;width:390px;height:105px;box-sizing:border-box;padding:4px 20px 6px;display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:53px">
+    <div style="position:absolute;left:6px;top:657px;width:390px;height:105px;box-sizing:border-box;padding:4px 20px 6px;display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:53px">
       <button onClick="{{doPass}}" style="display:flex;flex-direction:column;align-items:center;gap:7px">
         <span style="width:58px;height:58px;box-sizing:border-box;border:2px solid #f4e7d0;border-radius:29px;display:flex;align-items:center;justify-content:center">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f4e7d0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
@@ -286,7 +286,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
   </sc-if>
 
   <!-- Barra de pestañas -->
-  <div style="position:absolute;left:0;top:790px;width:402px;height:84px;box-sizing:border-box;padding:10px 16px 22px;display:flex;align-items:flex-start;background:#f4e7d0;border-radius:26px 26px 0 0;z-index:4">
+  <div style="position:absolute;left:0;top:760px;width:402px;height:84px;box-sizing:border-box;padding:10px 16px 22px;display:flex;align-items:flex-start;background:#f4e7d0;border-radius:26px 26px 0 0;z-index:4">
     <a href="Final_Ver.dc.html" aria-label="Ir a Ver" style="width:119px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6b5844" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></svg>
       <p style="margin:0;font-weight:600;font-size:12px;line-height:14px;color:#6b5844">Ver</p>
@@ -303,9 +303,9 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Hoja: qué significa cada aspecto (pantalla 04, generalizada) -->
   <sc-if value="{{sheetMounted}}" hint-placeholder-val="{{ false }}">
-    <button onClick="{{closeSheet}}" aria-label="Cerrar" style="position:absolute;left:0;top:0;width:402px;height:874px;padding:0;border:0;background:rgba(23,18,15,0.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:10;cursor:default;opacity:{{sheetBackOp}};transition:opacity 280ms ease"></button>
+    <button onClick="{{closeSheet}}" aria-label="Cerrar" style="position:absolute;left:0;top:0;width:402px;height:844px;padding:0;border:0;background:rgba(23,18,15,0.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:10;cursor:default;opacity:{{sheetBackOp}};transition:opacity 280ms ease"></button>
     <sc-if value="{{aspectPanel}}" hint-placeholder-val="{{ true }}">
-    <div style="position:absolute;left:0;top:385px;width:402px;height:489px;background:#f4e7d0;border-radius:28px 28px 0 0;z-index:11;color:#1a1411;transform:translateY({{sheetY}});transition:transform 340ms cubic-bezier(.2,.85,.25,1);box-shadow:0 -12px 32px rgba(0,0,0,0.35)">
+    <div style="position:absolute;left:0;top:355px;width:402px;height:489px;background:#f4e7d0;border-radius:28px 28px 0 0;z-index:11;color:#1a1411;transform:translateY({{sheetY}});transition:transform 340ms cubic-bezier(.2,.85,.25,1);box-shadow:0 -12px 32px rgba(0,0,0,0.35)">
       <button onClick="{{closeSheet}}" aria-label="Cerrar" style="position:absolute;left:131px;top:0;width:140px;height:30px;padding:0;border:0;background:none;cursor:pointer"><span style="position:absolute;left:48px;top:12px;width:44px;height:5px;border-radius:2.5px;background:#6b5844"></span></button>
       <div style="position:absolute;left:20px;top:31px;width:350px;display:flex;flex-direction:column;gap:2px">
         <p style="margin:0;font-style:italic;font-weight:600;font-size:16px;line-height:22px;color:#a8401a">{{sheetD.eyebrow}}</p>
