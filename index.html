@@ -17,12 +17,12 @@
   --pw:402px; --ph:844px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{
   font-family:'Figtree',system-ui,sans-serif;color:var(--cream);
   background:radial-gradient(120% 90% at 50% 35%, #4a3426 0%, var(--cafe) 45%, var(--cafe-2) 100%);
 }
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .phone{
   position:relative;width:calc(var(--pw) + 28px);height:calc(var(--ph) + 28px);
   padding:14px;border-radius:64px;background:#0d0a08;

@@ -139,6 +139,8 @@
   window.DCLogic = DCLogic;
 
   function boot() {
+    // Bloquea el corrimiento horizontal de la pantalla en el celular.
+    try { var st = document.createElement('style'); st.textContent = 'html,body{overflow:hidden;overscroll-behavior:none;width:100%;height:100%;position:relative}'; document.head.appendChild(st); } catch (e) {}
     var tpl = document.getElementById('kdc-tpl');
     if (!tpl) return;
     var kids = compileChildren(tpl.content);

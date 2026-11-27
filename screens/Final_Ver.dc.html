@@ -88,7 +88,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 <template id="kdc-tpl">
 
 <div class="kroot kfin" style="position:relative;width:402px;height:844px;overflow:hidden;background:#17120f;font-family:'Figtree',sans-serif;color:#f4e7d0;user-select:none">
-<div class="kscroll" ref="{{setScroll}}" style="position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain"><div style="position:relative;height:1150px">
+<div class="kscroll" ref="{{setScroll}}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain"><div style="position:relative;height:1150px">
   <div aria-hidden="true" style="position:absolute;width:760px;height:760px;left:-179px;top:-50px;border-radius:50%;background:#1e1713;pointer-events:none"></div>
   <div aria-hidden="true" style="position:absolute;width:540px;height:540px;left:-69px;top:60px;border-radius:50%;background:rgba(34,26,21,.7);pointer-events:none"></div>
   <div style="position:absolute;left:6px;top:0;width:390px;height:1150px">
@@ -108,7 +108,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
       <div aria-hidden="true" style="position:absolute;inset:0;box-sizing:border-box;border-radius:18px;border:2px solid #5a4838;background:#221a15;transform:translate(12px,8px) rotate(5deg)"></div>
       <div aria-hidden="true" style="position:absolute;inset:0;box-sizing:border-box;border-radius:18px;border:2px solid #f4e7d0;overflow:hidden;background:{{u.bgc}};transform:{{underT}};filter:brightness({{underB}});transition:{{underTr}}"><sc-if value="{{u.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{u.img}}" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none"></sc-if><sc-if value="{{u.noImg}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:{{u.gbg}};overflow:hidden"><span style="position:absolute;left:0;right:0;top:9%;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:14px;letter-spacing:.45em;color:rgba(244,231,208,.85);padding:0 8%">{{u.T}}</span><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:48%;background:{{u.p1}};border-radius:50% 50% 0 0;filter:brightness(.55)"></div><div style="position:absolute;left:40%;bottom:30%;width:9%;height:22%;background:rgba(0,0,0,.75);border-radius:40% 40% 4px 4px"></div></div></sc-if></div>
       <div class="{{dealCls}}" style="position:absolute;inset:0">
-        <div role="button" tabindex="0" aria-label="Voltear carta" onKeyDown="{{flipKey}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onCancel}}" style="position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline:none;transform:{{cardT}};transition:{{cardTr}}">
+        <div role="button" tabindex="0" aria-label="Voltear carta" ref="{{setCard}}" onKeyDown="{{flipKey}}" onPointerDown="{{onDown}}" onPointerMove="{{onMove}}" onPointerUp="{{onUp}}" onPointerCancel="{{onCancel}}" style="position:absolute;inset:0;touch-action:pan-y;cursor:grab;outline:none;transform:{{cardT}};transition:{{cardTr}}">
           <sc-if value="{{front}}" hint-placeholder-val="{{ true }}">
           <div style="position:absolute;inset:0;box-sizing:border-box;border-radius:18px;border:3px solid #f4e7d0;overflow:hidden;background:{{f.bgc}};box-shadow:{{cardSh}};transition:box-shadow .3s var(--k-ease)">
             <sc-if value="{{f.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{f.img}}" alt="" draggable="false" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;pointer-events:none"></sc-if><sc-if value="{{f.noImg}}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;background:{{f.gbg}};overflow:hidden"><span style="position:absolute;left:0;right:0;top:9%;text-align:center;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:18px;letter-spacing:.45em;color:rgba(244,231,208,.85);padding:0 8%">{{f.T}}</span><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:48%;background:{{f.p1}};border-radius:50% 50% 0 0;filter:brightness(.55)"></div><div style="position:absolute;left:40%;bottom:30%;width:9%;height:22%;background:rgba(0,0,0,.75);border-radius:40% 40% 4px 4px"></div></div></sc-if>
@@ -292,6 +292,7 @@ renderVals() {
   const cardT = 'translateX(' + tx + 'px) rotate(' + (tx / 18).toFixed(2) + 'deg) scaleX(' + (fl === 1 ? 0.02 : 1) + ') scaleY(' + (fl === 1 ? 1.04 : 1) + ')';
   const cardTr = drag ? 'none' : (exit ? 'transform .3s var(--k-in)' : (fl === 1 ? 'transform .16s var(--k-in)' : 'transform .42s var(--k-spring)'));
   const go = (k, cls) => { this.setState({ idx: (S.idx || 0) + k, flipped: false, fl: 0, exit: 0, dx: 0, deal: null, swap: false }); setTimeout(() => this.setState({ deal: cls || 'kdealf', swap: true }), 16); };
+  this._go = go;
   return {
     seenMode, newMode: !seenMode,
     moods: MOODS.map((m, i) => { const on = !seenMode && i === mi; return { n: m[1], on, tc: on ? '#f4e7d0' : '#8a7458', ul: on ? 1 : 0, org: i < mi ? 'right' : 'left', pick: () => this._mood(m[0]) }; }),
@@ -328,15 +329,30 @@ renderVals() {
     stop: (e) => { e.stopPropagation(); },
     save: (e) => { e.stopPropagation(); const m = Object.assign({}, (this.state || {}).saved || {}); m[id] = !m[id]; this.setState({ saved: m, pop: false, miss: 0 }); setTimeout(() => this.setState({ pop: true }), 10); this._toast(m[id] ? f.t + ' queda para después' : 'La quitamos de para después'); },
     flipKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._flip(); } if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); },
-    onDown: (e) => { const s = this.state || {}; if (s.exit || s.fl) return; const r = e.currentTarget.getBoundingClientRect(); this._k = (r.width / 236) || 1; this._sx = e.clientX; this._sy = e.clientY; this._mv = 0; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.setState({ drag: true, dx: 0 }); },
-    onMove: (e) => { if (!(this.state || {}).drag) return; this._mv = Math.max(this._mv || 0, Math.abs(e.clientX - this._sx) + Math.abs(e.clientY - this._sy)); this.setState({ dx: (e.clientX - this._sx) / this._k }); },
-    onUp: () => { const s = this.state || {}; if (!s.drag) return; const d = s.dx || 0;
-      if ((this._mv || 0) < 6) { this.setState({ drag: false, dx: 0 }); this._flip(); return; }
-      if (Math.abs(d) > 90) { this.setState({ drag: false, exit: d < 0 ? -1 : 1 }); clearTimeout(this._te); this._te = setTimeout(() => { go(1); this._discard(); }, 280); return; }
-      this.setState({ drag: false, dx: 0 }); },
-    onCancel: () => this.setState({ drag: false, dx: 0 }),
+    onDown: (e) => { if (e.pointerType === 'touch') return; const s = this.state || {}; if (s.exit || s.fl) return; const r = e.currentTarget.getBoundingClientRect(); this._k = (r.width / 236) || 1; this._sx = e.clientX; this._sy = e.clientY; this._mv = 0; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} this.setState({ drag: true, dx: 0 }); },
+    onMove: (e) => { if (e.pointerType === 'touch' || !(this.state || {}).drag) return; this._mv = Math.max(this._mv || 0, Math.abs(e.clientX - this._sx) + Math.abs(e.clientY - this._sy)); this.setState({ dx: (e.clientX - this._sx) / this._k }); },
+    onUp: (e) => { if (e && e.pointerType === 'touch') return; this._release(); },
+    onCancel: (e) => { if (e && e.pointerType === 'touch') return; this.setState({ drag: false, dx: 0 }); },
+    setCard: this._scr || (this._scr = (el) => this._bindTouch(el)),
     hasToast: !!S.toast, toast: S.toast || ''
   };
+}
+_release() { const s = this.state || {}; if (!s.drag) return; const d = s.dx || 0;
+  if ((this._mv || 0) < 6) { this.setState({ drag: false, dx: 0 }); this._flip(); return; }
+  if (Math.abs(d) > 90) { this.setState({ drag: false, exit: d < 0 ? -1 : 1 }); clearTimeout(this._te); this._te = setTimeout(() => { this._go(1); this._discard(); }, 280); return; }
+  this.setState({ drag: false, dx: 0 }); }
+_bindTouch(el) {
+  if (!el || el === this._card) return; this._card = el;
+  // Gestos táctiles: horizontal = deslizar la carta, vertical = dejar que la pantalla haga scroll.
+  el.addEventListener('touchstart', (e) => { const s = this.state || {}; if (s.exit || s.fl || e.touches.length > 1) return; if (e.target.closest && e.target.closest('button')) { this._tax = 'x'; return; } const t = e.touches[0]; const r = el.getBoundingClientRect(); this._k = (r.width / 236) || 1; this._sx = t.clientX; this._sy = t.clientY; this._mv = 0; this._tax = null; }, { passive: true });
+  el.addEventListener('touchmove', (e) => { if (this._tax === 'x' || this._sx == null) return; const t = e.touches[0]; const ddx = t.clientX - this._sx, ddy = t.clientY - this._sy; this._mv = Math.max(this._mv || 0, Math.abs(ddx) + Math.abs(ddy));
+    if (!this._tax) { if (Math.abs(ddx) < 8 && Math.abs(ddy) < 8) return; this._tax = Math.abs(ddx) > Math.abs(ddy) ? 'h' : 'v'; if (this._tax === 'h') this.setState({ drag: true, dx: 0 }); }
+    if (this._tax === 'h') { if (e.cancelable) e.preventDefault(); this.setState({ dx: ddx / this._k }); } }, { passive: false });
+  const end = (e) => { if (this._tax === 'x') { this._tax = null; return; } const ax = this._tax; this._tax = null; if (this._sx == null) return; this._sx = null;
+    if (ax === 'h') { this._release(); return; }
+    if (!ax && e.type === 'touchend' && (this._mv || 0) < 6) { if (e.cancelable) e.preventDefault(); this._flip(); } };
+  el.addEventListener('touchend', end, { passive: false });
+  el.addEventListener('touchcancel', (e) => { this._tax = null; this._sx = null; if ((this.state || {}).drag) this.setState({ drag: false, dx: 0 }); }, { passive: true });
 }
 _flip() { const s = this.state || {}; if (s.fl) return; this.setState({ fl: 1 }); clearTimeout(this._tf); this._tf = setTimeout(() => { this.setState({ flipped: !(this.state || {}).flipped, fl: 2 }); this._tf = setTimeout(() => this.setState({ fl: 0 }), 300); }, 160); }
 _discard() { const s = this.state || {}; if (s.mode === 'seen') return; const n = (s.miss || 0) + 1; const up = { miss: n }; if (n % 10 === 0) up.prompt = 'rest'; else if (n % 4 === 0) up.prompt = 'help'; this.setState(up); }
