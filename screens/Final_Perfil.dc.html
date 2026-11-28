@@ -9,6 +9,8 @@
 <style>
 body{margin:0}
 a{text-decoration:none;color:inherit}
+.kscroll{scrollbar-width:none;-ms-overflow-style:none}
+.kscroll::-webkit-scrollbar{display:none}
 
 /* ---- Kinoo · motion v1 ---- */
 :root{--k-ease:cubic-bezier(.2,.8,.2,1);--k-in:cubic-bezier(.5,0,.75,0);--k-spring:cubic-bezier(.3,1.4,.5,1)}
@@ -40,7 +42,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 <div id="kdc-root"></div>
 <template id="kdc-tpl">
 
-<div class="kfin" style="position:relative;width:402px;height:1034px;overflow:hidden;background:#17120f;font-family:'Figtree',sans-serif;color:#f4e7d0;display:flex;flex-direction:column;align-items:flex-start">
+<div class="kfin kscroll" style="position:relative;width:402px;height:844px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#17120f;font-family:'Figtree',sans-serif;color:#f4e7d0;display:flex;flex-direction:column;align-items:flex-start">
 
   <!-- Navegación del perfil -->
   <div style="width:402px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 6px 20px">

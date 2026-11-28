@@ -66,20 +66,18 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
   <div class="kstag" style="width:100%;flex:none;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:24px;padding:16px 26px 30px;overflow:hidden">
 
     <div style="width:100%;display:flex;flex-direction:column;gap:4px">
-      <p style="margin:0;font-style:italic;font-weight:600;font-size:16px;line-height:22px;color:#f2b544">Cuando salen los créditos…</p>
-      <p style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:46px;line-height:0.95;text-transform:uppercase;color:#f4e7d0">Mazo terminado</p>
+      <p style="margin:0;font-style:italic;font-weight:600;font-size:16px;line-height:22px;color:#f2b544">{{V.k}}</p>
+      <p style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:46px;line-height:0.95;text-transform:uppercase;color:#f4e7d0">{{V.t}}</p>
     </div>
 
     <div style="position:relative;width:100%;height:275px;box-sizing:border-box;padding:22px;border-radius:20px;overflow:hidden;background:#241b16;flex:none">
       <svg style="position:absolute;left:130px;top:15px" width="248" height="248" viewBox="0 0 248 248" aria-hidden="true"><circle cx="124" cy="124" r="124" fill="#4d1a19"/></svg>
       <div style="position:relative;width:152px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
-        <p style="margin:0;font-weight:700;font-size:10px;line-height:normal;color:#ee7d35;white-space:nowrap">DIARIO DE UNA SESIÓN</p>
+        <p style="margin:0;font-weight:700;font-size:10px;line-height:normal;color:#ee7d35;white-space:nowrap">{{V.l}}</p>
         <p style="margin:0;font-style:italic;font-weight:600;font-size:26px;line-height:1.15;color:#f4e7d0">{{D.line}}</p>
         <div style="width:43px;height:2px;background:#ee7d35"></div>
       </div>
-      <div style="position:absolute;left:178px;top:38px;width:157px;height:225px;overflow:hidden">
-        <img src="../assets/e96459e67d79eb4477ab2d7fa74d19c5.jpg" alt="" style="position:absolute;left:-16.67%;top:-11.29%;width:128.34%;height:120.02%;max-width:none">
-      </div>
+      <img src="{{V.img}}" alt="" draggable="false" style="position:absolute;left:{{V.x}}px;bottom:0;height:{{V.h}}px;width:auto;max-width:none;pointer-events:none">
     </div>
 
     <div style="width:100%;display:flex;flex-direction:column;gap:12px;overflow:hidden">
@@ -203,13 +201,22 @@ _sum() {
   const pool = want.concat(seen).length ? want.concat(seen) : d.films.slice(0, 3);
   return { d, ix, nW, nS, nP, nC, want, pool };
 }
+_endV() {
+  // Cada vez que se termina un mazo aparece un cierre al azar (sin repetir el anterior).
+  if (this.__v) return this.__v;
+  const V = [{"id": "claqueta", "k": "Cuando salen los créditos…", "t": "Mazo terminado", "l": "DIARIO DE UNA SESIÓN", "img": "../assets/80c3324c76fae1fdc48fc0f254dde08d.png", "x": 174, "h": 252}, {"id": "camara", "k": "Antes de que prendan las luces…", "t": "Fin del rollo", "l": "REVELADO DE LA SESIÓN", "img": "../assets/c0b805af8dc14b110b686501a3e0f679.png", "x": 176, "h": 252}, {"id": "mirada", "k": "Y la sala se queda en silencio…", "t": "Fin de la función", "l": "LO QUE TE QUEDÓ", "img": "../assets/ed22f2ecbe33f85c4ff11402d52c3344.png", "x": 158, "h": 246}, {"id": "directora", "k": "¡Corte! Esta se queda.", "t": "Toma final", "l": "NOTAS DE RODAJE", "img": "../assets/d3658bff847d14d021301ad27c4e4d87.png", "x": 178, "h": 244}];
+  let last = -1; try { last = parseInt(window.localStorage.getItem('kinoo.endv') || '-1', 10); } catch (_) {}
+  let i = Math.floor(Math.random() * V.length); if (i === last) i = (i + 1 + Math.floor(Math.random() * (V.length - 1))) % V.length;
+  try { window.localStorage.setItem('kinoo.endv', String(i)); } catch (_) {}
+  this.__v = V[i]; return this.__v;
+}
 renderVals() {
   const M = this._sum();
   const base = Math.max(1, M.nC);
   const GAMES = ['Final_Mini1.dc.html', 'Final_Mini4.dc.html', 'Final_Mini2.dc.html', 'Final_Mini5.dc.html', 'Final_Mini3.dc.html', 'Final_Mini6.dc.html'];
   let g = 0; try { g = parseInt(window.localStorage.getItem('kinoo.game') || '0', 10) || 0; } catch (_) {}
   return {
-    D: M.d, nW: M.nW, nS: M.nS, nP: M.nP, nC: M.nC,
+    V: this._endV(), D: M.d, nW: M.nW, nS: M.nS, nP: M.nP, nC: M.nC,
     wants: M.want.slice(0, 6).map((w, i) => ({ img: w.img, t: w.t, r: [-4, 3, -2, 5, -3, 2][i], ml: i ? -14 : 0, dl: (0.1 + i * 0.06).toFixed(2) + 's' })),
     hasWants: M.want.length > 0,
     aff: M.d.aff.map((a, i) => { const n = Math.min(base, Math.max(1, Math.round(base * a[1] / 5))); return { n: a[0], c: n + ' de ' + base, w: Math.round(100 * n / base) }; }),
