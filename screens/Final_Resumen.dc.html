@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=402, user-scalable=no">
 <title>Kinoo · Resumen del mazo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600;1,800&display=swap" rel="stylesheet">
+<link href="../runtime/fonts.css" rel="stylesheet">
 <style>
 body{margin:0}
 a{text-decoration:none;color:inherit}
@@ -204,7 +203,7 @@ _sum() {
 _endV() {
   // Cada vez que se termina un mazo aparece un cierre al azar (sin repetir el anterior).
   if (this.__v) return this.__v;
-  const V = [{"id": "claqueta", "k": "Cuando salen los créditos…", "t": "Mazo terminado", "l": "DIARIO DE UNA SESIÓN", "img": "../assets/80c3324c76fae1fdc48fc0f254dde08d.png", "x": 174, "h": 252}, {"id": "camara", "k": "Antes de que prendan las luces…", "t": "Fin del rollo", "l": "REVELADO DE LA SESIÓN", "img": "../assets/c0b805af8dc14b110b686501a3e0f679.png", "x": 176, "h": 252}, {"id": "mirada", "k": "Y la sala se queda en silencio…", "t": "Fin de la función", "l": "LO QUE TE QUEDÓ", "img": "../assets/ed22f2ecbe33f85c4ff11402d52c3344.png", "x": 158, "h": 246}, {"id": "directora", "k": "¡Corte! Esta se queda.", "t": "Toma final", "l": "NOTAS DE RODAJE", "img": "../assets/d3658bff847d14d021301ad27c4e4d87.png", "x": 178, "h": 244}];
+  const V = [{"id": "claqueta", "k": "Cuando salen los créditos…", "t": "Mazo terminado", "l": "DIARIO DE UNA SESIÓN", "img": "../assets/80c3324c76fae1fdc48fc0f254dde08d.webp", "x": 174, "h": 252}, {"id": "camara", "k": "Antes de que prendan las luces…", "t": "Fin del rollo", "l": "REVELADO DE LA SESIÓN", "img": "../assets/c0b805af8dc14b110b686501a3e0f679.webp", "x": 176, "h": 252}, {"id": "mirada", "k": "Y la sala se queda en silencio…", "t": "Fin de la función", "l": "LO QUE TE QUEDÓ", "img": "../assets/ed22f2ecbe33f85c4ff11402d52c3344.webp", "x": 158, "h": 246}, {"id": "directora", "k": "¡Corte! Esta se queda.", "t": "Toma final", "l": "NOTAS DE RODAJE", "img": "../assets/d3658bff847d14d021301ad27c4e4d87.webp", "x": 178, "h": 244}];
   let last = -1; try { last = parseInt(window.localStorage.getItem('kinoo.endv') || '-1', 10); } catch (_) {}
   let i = Math.floor(Math.random() * V.length); if (i === last) i = (i + 1 + Math.floor(Math.random() * (V.length - 1))) % V.length;
   try { window.localStorage.setItem('kinoo.endv', String(i)); } catch (_) {}

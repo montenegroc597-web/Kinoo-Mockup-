@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=402, user-scalable=no">
 <title>Kinoo · Minijuego — ¿Con quién la ves hoy?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600;1,800&display=swap" rel="stylesheet">
+<link href="../runtime/fonts.css" rel="stylesheet">
 <style>
 body{margin:0}
 a{text-decoration:none;color:inherit}
@@ -78,7 +77,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
         <p style="margin:0;font-weight:800;font-size:14px;line-height:15px;color:{{timeInk}};white-space:nowrap">{{timeLabel}}</p>
       </div>
     </div>
-    <p style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:42px;text-transform:uppercase;color:#f4e7d0">¿Con quién la ves hoy?</p>
+    <p style="margin:0;font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;opacity:{{titleOp}};transition:opacity .25s;line-height:42px;text-transform:uppercase;color:#f4e7d0">¿Con quién la ves hoy?</p>
     <p style="margin:0;font-weight:600;font-size:13px;line-height:17px;color:#d9c7a8">Toca una. Cambia el tipo de películas que te mostramos.</p>
   </div>
 
@@ -247,7 +246,7 @@ _common(S) {
     timeW: phase !== 'play' ? 100 : (done === 'timeout' ? 0 : left * 100 / this._T()),
     timeBg: urgent ? '#b83a26' : '#f4e7d0', timeInk: urgent ? '#f4e7d0' : '#1a1411',
     timeCls: urgent ? 'kpulse' : '', barBg: urgent ? '#b83a26' : '#f2b544',
-    isDone: !!done, notDone: !done, timedOut: done === 'timeout', picked: done === 'pick',
+    isDone: !!done, titleOp: done ? 0 : 1, notDone: !done, timedOut: done === 'timeout', picked: done === 'pick',
     toastBg: done === 'timeout' ? '#2a1d18' : '#5e0c10',
     ctaLabel: done === 'timeout' ? 'seguir' : 'continuar'
   };

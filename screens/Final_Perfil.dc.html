@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=402, user-scalable=no">
 <title>Kinoo · Tu personalidad cinéfila</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,600;1,800&display=swap" rel="stylesheet">
+<link href="../runtime/fonts.css" rel="stylesheet">
 <style>
 body{margin:0}
 a{text-decoration:none;color:inherit}
@@ -46,7 +45,7 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 
   <!-- Navegación del perfil -->
   <div style="width:402px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:14px 20px 6px 20px">
-    <a href="Final_Resumen.dc.html" aria-label="Volver" style="display:flex;align-items:center;height:44px">
+    <a href="Final_Resumen.dc.html" onClick="{{back}}" aria-label="Volver" style="display:flex;align-items:center;height:44px">
       <svg width="33" height="24" viewBox="0 0 33 24" fill="none" stroke="#f4e7d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 12H2.5"/><path d="M11.5 3 2.5 12l9 9"/></svg>
     </a>
     <div style="display:flex;align-items:center;gap:10px">
@@ -169,7 +168,10 @@ a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 </template>
 <script type="text/x-dc" id="kdc-logic">
 class Component extends DCLogic {
-renderVals() { return {}; }
+renderVals() { return {
+  // Vuelve a la pantalla desde donde se abrió el perfil.
+  back: (e) => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (_) {} }
+}; }
 }
 </script>
 <script src="../runtime/preact.min.umd.js"></script>
